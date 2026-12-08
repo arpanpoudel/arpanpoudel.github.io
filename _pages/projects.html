@@ -1,0 +1,27 @@
+---
+layout: page
+title: "Projects"
+kicker: "Portfolio"
+lead: "Research and engineering projects in federated learning, vision-language models, generative models for medical imaging, computational imaging, and edge AI. Each project has a detailed write-up with links to its code."
+permalink: /projects/
+filters: ["Federated Learning", "Medical Imaging", "Generative Models", "Computer Vision", "Edge AI"]
+---
+{%- assign projects = site.projects | sort: "order" -%}
+
+<div class="filter-bar" role="group" aria-label="Filter projects by topic">
+  <button class="filter is-active" type="button" data-filter="*">All <span class="count">{{ projects.size }}</span></button>
+  {%- for t in page.filters %}
+  <button class="filter" type="button" data-filter="{{ t | escape }}">{{ t }}</button>
+  {%- endfor %}
+</div>
+
+<div class="grid-cards" id="project-grid">
+  {%- for proj in projects %}
+    {% include project-card.html project=proj %}
+  {%- endfor %}
+</div>
+<p class="empty-note muted" hidden>No projects match this filter.</p>
+
+<p class="all-repos">
+  <a class="btn" href="https://github.com/{{ site.data.profile.github }}?tab=repositories"><i class="fa-brands fa-github" aria-hidden="true"></i> Browse all repositories on GitHub</a>
+</p>

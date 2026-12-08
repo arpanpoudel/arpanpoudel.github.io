@@ -1,12 +1,24 @@
 ---
-layout: archive
+layout: page
 title: "Teaching"
+kicker: "Graduate Teaching Assistant"
+lead: "Teaching assistant in the Department of Electrical Engineering and Computer Science at the University of Arkansas: leading labs and recitations, building autograded assignments, and mentoring hundreds of undergraduates."
 permalink: /teaching/
-author_profile: true
 ---
-
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<ol class="teach-list">
+  {%- assign courses = site.teaching | sort: "date" | reverse -%}
+  {%- for c in courses %}
+  <li class="card teach">
+    <div class="teach-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></div>
+    <div class="teach-body">
+      <div class="teach-head">
+        <h2 class="teach-title">{{ c.title | strip }}</h2>
+        <span class="pill">{{ c.date | date: "%B %Y" }}</span>
+      </div>
+      <p class="muted small">{{ c.venue }} · {{ c.location }}</p>
+      <div class="prose prose--tight">{{ c.content | markdownify }}</div>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+<p class="muted small">I have also assisted with Software Engineering coursework.</p>

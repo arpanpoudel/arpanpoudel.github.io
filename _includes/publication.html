@@ -1,0 +1,34 @@
+{%- assign pub = include.pub -%}
+{%- assign me = "<strong class='me'>A. Poudel</strong>" -%}
+<li class="pub" data-type="{{ pub.type }}">
+  <div class="pub-venue">
+    <span class="badge badge--{{ pub.type }}">{{ pub.venue_short }}</span>
+  </div>
+  <div class="pub-main">
+    <h3 class="pub-title">
+      {%- if pub.project %}<a href="{{ pub.project | relative_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif -%}
+    </h3>
+    <p class="pub-authors">{{ pub.authors | replace: "A. Poudel", me }}</p>
+    <p class="pub-where"><em>{{ pub.venue }}</em>{% if pub.year %}, {{ pub.year }}{% endif %}</p>
+    {%- if include.summary and pub.summary %}<p class="pub-summary">{{ pub.summary }}</p>{% endif %}
+    {%- if pub.links or pub.bibtex or pub.project %}
+    <div class="pub-links">
+      {%- for l in pub.links %}
+      <a class="chip-link" href="{{ l.url }}"><i class="{{ l.icon }}" aria-hidden="true"></i> {{ l.label }}</a>
+      {%- endfor %}
+      {%- if pub.project %}
+      <a class="chip-link" href="{{ pub.project | relative_url }}"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Project</a>
+      {%- endif %}
+      {%- if pub.bibtex %}
+      <details class="bibtex">
+        <summary class="chip-link"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> BibTeX</summary>
+        <div class="bibtex-box">
+          <button class="copy-btn" type="button" aria-label="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+          <pre><code>{{ pub.bibtex | strip | escape }}</code></pre>
+        </div>
+      </details>
+      {%- endif %}
+    </div>
+    {%- endif %}
+  </div>
+</li>

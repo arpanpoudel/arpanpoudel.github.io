@@ -1,0 +1,23 @@
+{%- assign proj = include.project -%}
+<article class="card project-card" data-tags="{{ proj.tags | join: '|' | escape }}">
+  <a class="card-link" href="{{ proj.url | relative_url }}" aria-label="{{ proj.title | escape }}">
+    {% include project-cover.html project=proj %}
+  </a>
+  <div class="card-body">
+    <div class="card-meta">
+      {%- if proj.status %}<span class="pill pill--accent">{{ proj.status }}</span>{% endif -%}
+      {%- if proj.period %}<span class="muted small">{{ proj.period }}</span>{% endif -%}
+    </div>
+    <h3 class="card-title"><a href="{{ proj.url | relative_url }}">{{ proj.short_title | default: proj.title }}</a></h3>
+    <p class="card-text">{{ proj.summary }}</p>
+    <ul class="tags">
+      {%- for t in proj.tags limit: 3 %}<li>{{ t }}</li>{% endfor -%}
+    </ul>
+    <div class="card-actions">
+      <a class="text-link" href="{{ proj.url | relative_url }}">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      {%- for l in proj.links %}{% if l.url contains "github.com" %}
+      <a class="icon-link" href="{{ l.url }}" aria-label="Code on GitHub" title="Code on GitHub"><i class="fa-brands fa-github"></i></a>
+      {%- break %}{% endif %}{% endfor %}
+    </div>
+  </div>
+</article>

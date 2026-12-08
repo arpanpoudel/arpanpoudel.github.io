@@ -1,0 +1,85 @@
+---
+layout: site
+body_class: "project-page"
+---
+{%- assign all = site.projects | sort: "order" -%}
+{%- for p in all -%}
+  {%- if p.url == page.url -%}
+    {%- assign idx = forloop.index0 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign prev_i = idx | minus: 1 -%}
+{%- assign next_i = idx | plus: 1 -%}
+
+<article class="project">
+  <header class="page-hero project-hero" style="--h: {{ page.hue | default: 220 }}">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{{ '/projects/' | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects</a>
+      </nav>
+      <div class="project-hero-grid">
+        <div>
+          {%- if page.status %}<span class="pill pill--accent">{{ page.status }}</span>{% endif %}
+          <h1 class="page-title">{{ page.title }}</h1>
+          <p class="page-lead">{{ page.summary }}</p>
+          {%- if page.links %}
+          <div class="btn-row">
+            {%- for l in page.links %}
+            <a class="btn{% if forloop.first %} btn--primary{% endif %}" href="{{ l.url | relative_url }}"><i class="{{ l.icon }}" aria-hidden="true"></i> {{ l.label }}</a>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+        </div>
+        <dl class="facts card">
+          {%- if page.period %}<div><dt>Timeline</dt><dd>{{ page.period }}</dd></div>{% endif %}
+          {%- if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+          {%- if page.tags %}<div><dt>Areas</dt><dd><ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>{% endif %}
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap project-body">
+    {%- if page.image %}
+    <figure class="project-figure">
+      {% include project-cover.html project=page %}
+      {%- if page.image_alt %}<figcaption>{{ page.image_alt }}</figcaption>{% endif %}
+    </figure>
+    {%- endif %}
+
+    <div class="project-layout">
+      <div class="prose">
+        {{ content }}
+      </div>
+      <aside class="project-aside">
+        {%- if page.stack %}
+        <div class="card aside-card">
+          <h2 class="aside-title"><i class="fa-solid fa-toolbox" aria-hidden="true"></i> Tech stack</h2>
+          <ul class="tags">{% for s in page.stack %}<li>{{ s }}</li>{% endfor %}</ul>
+        </div>
+        {%- endif %}
+        {%- if page.links %}
+        <div class="card aside-card">
+          <h2 class="aside-title"><i class="fa-solid fa-link" aria-hidden="true"></i> Links</h2>
+          <ul class="aside-links">
+            {%- for l in page.links %}
+            <li><a href="{{ l.url | relative_url }}"><i class="{{ l.icon }}" aria-hidden="true"></i> {{ l.label }}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+      </aside>
+    </div>
+
+    <nav class="pager" aria-label="More projects">
+      {%- if prev_i >= 0 %}
+        {%- assign prev = all[prev_i] -%}
+        <a class="pager-link" href="{{ prev.url | relative_url }}"><span class="muted small"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span>{{ prev.short_title | default: prev.title }}</span></a>
+      {%- else %}<span></span>{% endif %}
+      {%- if next_i < all.size %}
+        {%- assign next = all[next_i] -%}
+        <a class="pager-link pager-link--next" href="{{ next.url | relative_url }}"><span class="muted small">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span>{{ next.short_title | default: next.title }}</span></a>
+      {%- endif %}
+    </nav>
+  </div>
+</article>

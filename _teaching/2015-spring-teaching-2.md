@@ -1,5 +1,5 @@
 ---
-title: "CSCE - 36103 - Operating Systems"
+title: "CSCE 36103 – Operating Systems"
 collection: teaching
 type: "Course"
 venue: "University of Arkansas, EECS Department"

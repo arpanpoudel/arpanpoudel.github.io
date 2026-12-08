@@ -1,0 +1,21 @@
+---
+layout: page
+title: "Curriculum Vitae"
+kicker: "CV"
+lead: "Education, experience, projects, publications, and awards in one document."
+permalink: /cv/
+redirect_from:
+  - /resume
+---
+{%- assign p = site.data.profile -%}
+<div class="btn-row cv-actions">
+  <a class="btn btn--primary" href="{{ p.resume | relative_url }}" download><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download PDF</a>
+  <a class="btn" href="{{ p.resume | relative_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Open in new tab</a>
+  <a class="btn btn--ghost" href="https://www.linkedin.com/in/{{ p.linkedin }}"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+</div>
+
+<div class="pdf-frame card">
+  <object data="{{ p.resume | relative_url }}#view=FitH" type="application/pdf" aria-label="Arpan Poudel's resume">
+    <p class="pdf-fallback">Your browser can't display the PDF inline. <a href="{{ p.resume | relative_url }}">Download the resume</a> instead.</p>
+  </object>
+</div>

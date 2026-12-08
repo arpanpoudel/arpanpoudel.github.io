@@ -1,0 +1,98 @@
+# Publications, newest first. Edit here; the home page and /publications/ both read this file.
+# type: conference | journal | preprint     selected: true -> shown on the home page
+
+- title: "FedRoute: Selective Federated Learning via Routing over Client Experts"
+  authors: "A. Poudel, M. Acharya, S. Panta, B. Bhusal, Q. Li"
+  venue: "Preprint"
+  venue_short: "Preprint"
+  type: preprint
+  selected: true
+  project: /projects/fedroute/
+  summary: "A routing framework that lets each federated client selectively reuse pretrained experts from other clients instead of averaging everything into a single global model."
+
+- title: "Beyond Approximation Error: A Noise-Aware Polynomial Design for Encrypted Neural Inference"
+  authors: "S. Panta, A. Poudel, Q. Li"
+  venue: "Preprint"
+  venue_short: "Preprint"
+  type: preprint
+  summary: "Designing polynomial activation approximations for homomorphically encrypted inference by accounting for encryption noise, not just approximation error."
+
+- title: "SRMRI: A Diffusion-Based Super-Resolution Framework and Open Dataset for Blind MRI Super-Resolution"
+  authors: "A. Poudel, M. Shrestha, U. Nakarmi, N. Wang"
+  venue: "Medical Imaging with Deep Learning (MIDL)"
+  venue_short: "MIDL 2025"
+  year: 2025
+  type: conference
+  selected: true
+  project: /projects/srmri/
+  summary: "An unsupervised, diffusion-based framework for blind MRI super-resolution, released with an open dataset of scanner-acquired low- and high-resolution MRI pairs."
+  links:
+    - { label: "Paper", icon: "fa-solid fa-file-lines", url: "https://openreview.net/forum?id=25wvW3T7AR" }
+    - { label: "Code", icon: "fa-brands fa-github", url: "https://github.com/arpanpoudel/SRMRI" }
+    - { label: "Dataset", icon: "fa-solid fa-database", url: "https://huggingface.co/datasets/arpanpoudel/SRMRI" }
+    - { label: "Poster", icon: "fa-solid fa-image", url: "https://drive.google.com/file/d/1OAbAhUHS7panUvCIYNWtVh97D0LmhQRX/view?usp=sharing" }
+  bibtex: |
+    @inproceedings{poudel2025srmri,
+      title     = {SRMRI: A Diffusion-Based Super-Resolution Framework and Open Dataset for Blind MRI Super-Resolution},
+      author    = {Poudel, Arpan and Shrestha, Mamata and Wang, Nian and Nakarmi, Ukash},
+      booktitle = {Proceedings of Machine Learning Research},
+      series    = {MIDL},
+      pages     = {28:1--16},
+      year      = {2025},
+      url       = {https://github.com/arpanpoudel/SRMRI}
+    }
+
+- title: "Concentration-Dependent Responses of C. reinhardtii to Silver Ions: Hormetic Response in Growth and Reduction of Motility"
+  authors: "H. Pradhan, A. Poudel, D. Shrestha, A. Rogers, M. Stewart, A. Jereb, J. Harper, M. Li, W. Zhang, J. Chen, Y. Wang"
+  venue: "The European Physical Journal E"
+  venue_short: "EPJ E 2025"
+  year: 2025
+  type: journal
+  summary: "Silver ions elicit a hormetic growth response and reduce swimming speed in the microalga C. reinhardtii, quantified with image-based motility tracking."
+  links:
+    - { label: "Paper", icon: "fa-solid fa-file-lines", url: "https://doi.org/10.1140/epje/s10189-025-00521-3" }
+    - { label: "PubMed", icon: "fa-solid fa-book-medical", url: "https://pubmed.ncbi.nlm.nih.gov/40952583/" }
+
+- title: "DeepLIR: Attention-Based Approach for Mask-Based Lensless Image Reconstruction"
+  authors: "A. Poudel, U. Nakarmi"
+  venue: "IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW)"
+  venue_short: "WACV-W 2024"
+  year: 2024
+  type: conference
+  selected: true
+  project: /projects/deeplir/
+  summary: "An unrolled ADMM model paired with an attention-based U-Net denoiser that reconstructs sharp photographs from the blurry measurements of a mask-based lensless camera."
+  links:
+    - { label: "Paper", icon: "fa-solid fa-file-lines", url: "https://openaccess.thecvf.com/content/WACV2024W/VAQ/papers/Poudel_DeepLIR_Attention-Based_Approach_for_Mask-Based_Lensless_Image_Reconstruction_WACVW_2024_paper.pdf" }
+    - { label: "Code", icon: "fa-brands fa-github", url: "https://github.com/arpanpoudel/lenslessimaging" }
+  bibtex: |
+    @InProceedings{Poudel_2024_WACV,
+      author    = {Poudel, Arpan and Nakarmi, Ukash},
+      title     = {DeepLIR: Attention-Based Approach for Mask-Based Lensless Image Reconstruction},
+      booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops},
+      month     = {January},
+      year      = {2024},
+      pages     = {431-439}
+    }
+
+- title: "A Runtime Programmable Accelerator for Convolutional and Multilayer Perceptron Neural Networks on FPGA"
+  authors: "E. Kabir, A. Poudel, Z. Aklah, M. Huang, D. Andrews"
+  venue: "Applied Reconfigurable Computing (ARC)"
+  venue_short: "ARC 2022"
+  year: 2022
+  type: conference
+  summary: "A single HLS-based accelerator overlay that runs CNNs and MLPs of any topology on an FPGA without re-synthesis."
+  links:
+    - { label: "Paper", icon: "fa-solid fa-file-lines", url: "https://link.springer.com/chapter/10.1007/978-3-031-19983-7_3" }
+
+- title: "Exploring Deep Learning in Semantic Question Matching"
+  authors: "A. Dhakal, A. Poudel, S. Pandey, S. Gaire, H. P. Baral"
+  venue: "IEEE International Conference on Computing, Communication and Security (ICCCS)"
+  venue_short: "ICCCS 2018"
+  year: 2018
+  type: conference
+  project: /projects/question-matching/
+  summary: "Deep learning models for detecting semantically duplicate questions on the 400K-pair Quora Question Pairs dataset."
+  links:
+    - { label: "Paper", icon: "fa-solid fa-file-lines", url: "https://doi.org/10.1109/CCCS.2018.8586832" }
+    - { label: "Code", icon: "fa-brands fa-github", url: "https://github.com/arpanpoudel/Deep-learning-for-Quora-Question-pair-duplication" }

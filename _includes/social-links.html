@@ -1,0 +1,8 @@
+{%- assign p = site.data.profile -%}
+<ul class="social {{ include.class }}" aria-label="Profiles">
+  <li><a href="mailto:{{ p.email }}" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a></li>
+  <li><a href="https://github.com/{{ p.github }}" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a></li>
+  <li><a href="{{ p.scholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a></li>
+  <li><a href="https://www.linkedin.com/in/{{ p.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+  <li><a href="https://huggingface.co/{{ p.huggingface }}" aria-label="Hugging Face" title="Hugging Face"><span class="hf" aria-hidden="true">🤗</span></a></li>
+</ul>

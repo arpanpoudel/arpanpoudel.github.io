@@ -1,0 +1,8 @@
+{%- assign proj = include.project -%}
+<div class="cover{% if proj.image %} cover--image cover--{{ proj.image_fit | default: 'cover' }}{% else %} cover--art{% endif %}" style="--h: {{ proj.hue | default: 220 }}">
+  {%- if proj.image %}
+  <img src="{{ proj.image | relative_url }}" alt="{{ proj.image_alt | default: proj.title | escape }}" loading="lazy">
+  {%- else %}
+  <i class="{{ proj.icon | default: 'fa-solid fa-flask' }}" aria-hidden="true"></i>
+  {%- endif %}
+</div>

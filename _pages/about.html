@@ -1,0 +1,205 @@
+---
+layout: site
+permalink: /
+title: "About"
+body_class: "home"
+redirect_from:
+  - /about/
+  - /about.html
+---
+{%- assign p = site.data.profile -%}
+{%- assign featured = site.projects | where: "featured", true | sort: "order" -%}
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-text reveal">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> {{ p.headline }} · {{ p.affiliation }}</p>
+      <h1 class="hero-title">Hi, I'm <span class="accent-text">Arpan Poudel</span>.</h1>
+      <p class="hero-lead">{{ p.tagline }}</p>
+      <div class="hero-cta">
+        <a class="btn btn--primary" href="{{ '/projects/' | relative_url }}"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> View projects</a>
+        <a class="btn" href="{{ p.resume | relative_url }}"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Resume (PDF)</a>
+        <a class="btn btn--ghost" href="mailto:{{ p.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Get in touch</a>
+      </div>
+      {% include social-links.html class="hero-social" %}
+    </div>
+    <div class="hero-photo reveal">
+      <div class="photo-frame">
+        <img src="{{ '/images/headshot.jpg' | relative_url }}" alt="Portrait of Arpan Poudel" width="320" height="320">
+      </div>
+      <p class="photo-caption"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ p.location }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section stats-band" aria-label="At a glance">
+  <div class="wrap stats">
+    {%- for s in p.stats %}
+    <div class="stat"><span class="stat-value">{{ s.value }}</span><span class="stat-label">{{ s.label }}</span></div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap grid-2 about-grid">
+    <div class="reveal">
+      <p class="kicker">About</p>
+      <h2 class="section-title">Reliable, privacy-preserving AI for healthcare</h2>
+      <div class="prose">
+        <p>I am a Ph.D. student in Computer Science at the <strong>University of Arkansas</strong>, advised by <a href="https://csce.uark.edu/~qinghual/">Dr. Qinghua Li</a>. My research sits where <strong>federated learning</strong>, <strong>multimodal foundation models</strong>, and <strong>medical imaging</strong> meet. The goal is AI that hospitals can actually deploy: models that learn from distributed clinical data without moving it, and that produce outputs clinicians can trust.</p>
+        <p>Recently I have been fine-tuning vision-language models for chest X-ray report generation across decentralized clients, and designing routing methods that let federated clients reuse each other's experts selectively. Earlier, I built diffusion-based MRI super-resolution (<a href="{{ '/projects/srmri/' | relative_url }}">SRMRI</a>, MIDL 2025) and attention-based lensless image reconstruction (<a href="{{ '/projects/deeplir/' | relative_url }}">DeepLIR</a>, WACV-W 2024).</p>
+        <p>Before graduate school, I was an IT engineer with the Government of Nepal, where I led the development of a centralized e-governance service platform. Outside research I enjoy cricket, fishing, camping, cooking, and the occasional video game.</p>
+      </div>
+      <ul class="tags tags--lg" aria-label="Research interests">
+        {%- for i in p.interests %}<li>{{ i }}</li>{% endfor -%}
+      </ul>
+    </div>
+    <aside class="card highlights reveal" aria-labelledby="highlights-title">
+      <h3 id="highlights-title" class="card-heading"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Highlights</h3>
+      <ol class="timeline-mini">
+        {%- for h in p.highlights %}
+        <li><span class="tm-year">{{ h.year }}</span><span class="tm-text">{{ h.text }}</span></li>
+        {%- endfor %}
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--tinted" id="research">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Research</p>
+      <h2 class="section-title">What I work on</h2>
+    </div>
+    <div class="grid-3">
+      {%- for r in p.research_areas %}
+      <article class="card area reveal">
+        <span class="area-icon"><i class="{{ r.icon }}" aria-hidden="true"></i></span>
+        <h3 class="card-title">{{ r.title }}</h3>
+        <p class="card-text">{{ r.text }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <p class="kicker">Projects</p>
+        <h2 class="section-title">Featured work</h2>
+      </div>
+      <a class="text-link" href="{{ '/projects/' | relative_url }}">All projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="grid-cards">
+      {%- for proj in featured limit: 6 %}
+        {% include project-card.html project=proj %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" id="publications">
+  <div class="wrap">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <p class="kicker">Publications</p>
+        <h2 class="section-title">Selected papers</h2>
+      </div>
+      <a class="text-link" href="{{ '/publications/' | relative_url }}">Full list <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <ol class="pub-list reveal">
+      {%- assign selected = site.data.publications | where: "selected", true -%}
+      {%- for pub in selected %}
+        {% include publication.html pub=pub summary=true %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap grid-2 exp-grid">
+    <div class="reveal">
+      <p class="kicker">Experience</p>
+      <h2 class="section-title">Where I've worked</h2>
+      <ol class="timeline">
+        {%- for e in p.experience %}
+        <li class="tl-item">
+          <div class="tl-head">
+            <h3 class="tl-role">{{ e.role }}</h3>
+            <span class="tl-period">{{ e.period }}</span>
+          </div>
+          <p class="tl-org">{{ e.org }} · <span class="muted">{{ e.place }}</span></p>
+          <ul class="tl-points">
+            {%- for pt in e.points %}<li>{{ pt }}</li>{% endfor -%}
+          </ul>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Education</p>
+      <h2 class="section-title">Degrees</h2>
+      <ol class="edu">
+        {%- for ed in p.education %}
+        <li class="card edu-item">
+          <span class="edu-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+          <div>
+            <h3 class="edu-degree">{{ ed.degree }}</h3>
+            <p class="edu-school">{{ ed.school }}</p>
+            <p class="muted small">{{ ed.period }}{% if ed.note %} · {{ ed.note }}{% endif %}</p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" id="skills">
+  <div class="wrap grid-2">
+    <div class="reveal">
+      <p class="kicker">Toolbox</p>
+      <h2 class="section-title">Skills</h2>
+      <dl class="skills">
+        {%- for g in p.skills %}
+        <div class="skill-row">
+          <dt>{{ g.group }}</dt>
+          <dd><ul class="tags">{% for s in g.items %}<li>{{ s }}</li>{% endfor %}</ul></dd>
+        </div>
+        {%- endfor %}
+      </dl>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Recognition</p>
+      <h2 class="section-title">Awards & service</h2>
+      <ul class="award-list">
+        {%- for a in p.awards %}
+        <li><i class="fa-solid fa-trophy" aria-hidden="true"></i><span><strong>{{ a.year }}</strong> · {{ a.text }}</span></li>
+        {%- endfor %}
+        {%- for s in p.service %}
+        <li><i class="fa-solid fa-hands-holding-circle" aria-hidden="true"></i><span>{{ s }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <p class="kicker kicker--light">Contact</p>
+        <h2 class="section-title">Let's collaborate</h2>
+        <p>I'm open to research collaborations in federated learning, vision-language models, and medical imaging, especially projects that connect rigorous methods with real clinical needs. I'm also happy to talk about internships and industry research roles.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn--light" href="mailto:{{ p.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ p.email }}</a>
+        <a class="btn btn--outline-light" href="mailto:{{ p.email_alt }}"><i class="fa-regular fa-envelope" aria-hidden="true"></i> {{ p.email_alt }}</a>
+        <a class="btn btn--outline-light" href="https://www.linkedin.com/in/{{ p.linkedin }}"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>

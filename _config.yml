@@ -7,10 +7,10 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : "Homepage"
+title                    : "Arpan Poudel"
 title_separator          : "-"
 name                     : &name "Arpan Poudel"
-description              : &description "Arpan Poudel is a PhD. student in Computer Science under the supervision of Dr. Qinghua Li at the University of Arkansas. He received his Master's degree in Computer Science from University of Arkansas in 2024 and Bachelor's degree in Computer Engineering from Pashchimanchal Campus, Tribhuvan University, Nepal in 2019. He started his PhD at University of Arkansas from Spring 2025.  His research interests widely include Federated Learning, Large Language Models, and Medical Imaging. In the free time, he likes fishing, camping and cooking. "
+description              : &description "Arpan Poudel is a Ph.D. student in Computer Science at the University of Arkansas working on federated learning, vision-language models, and generative models for medical imaging."
 url                      : "https://arpanpoudel.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "arpanpoudel/arpanpoudel.github.io"
@@ -73,7 +73,7 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               : false # false (default), "google", "google-universal", "custom"
   google:
     tracking_id          :
 
@@ -133,6 +133,12 @@ exclude:
   - Gruntfile.js
   - LICENSE
   - README
+  - README.md
+  - CHANGELOG.md
+  - CONTRIBUTING.md
+  - talkmap.ipynb
+  - talkmap.py
+  - markdown_generator
   - Rakefile
   - assets/js/_main.js
   - assets/js/plugins
@@ -174,17 +180,10 @@ kramdown:
 # Collections
 collections:
   teaching:
+    output: false
+  projects:
     output: true
-    permalink: /:collection/:path/
-  publications:
-    output: true
-    permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
-    output: true
-    permalink: /:collection/:path/
+    permalink: /projects/:path/
 
 
 # Defaults
@@ -207,41 +206,13 @@ defaults:
     values:
       layout: single
       author_profile: true
-  # _teaching
+  # _projects
   - scope:
       path: ""
-      type: teaching
+      type: projects
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _publications
-  - scope:
-      path: ""
-      type: publications
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _portfolio
-  - scope:
-      path: ""
-      type: portfolio
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comment: true
-  # _talks
-  - scope:
-      path: ""
-      type: talks
-    values:
-      layout: talk
-      author_profile: true
-      share: true
+      layout: project
+
 
 # Sass/SCSS
 sass:
@@ -265,6 +236,7 @@ plugins:
   - jekyll-redirect-from
 # mimic GitHub Pages with --safe
 whitelist:
+  - jekyll-redirect-from
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist

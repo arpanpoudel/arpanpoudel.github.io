@@ -1,0 +1,41 @@
+---
+layout: page
+title: "Publications"
+kicker: "Research output"
+lead: "Peer-reviewed papers and preprints in machine learning, medical imaging, and computing systems."
+permalink: /publications/
+---
+{%- assign pubs = site.data.publications -%}
+{%- assign n_conf = pubs | where: "type", "conference" | size -%}
+{%- assign n_jour = pubs | where: "type", "journal" | size -%}
+{%- assign n_pre = pubs | where: "type", "preprint" | size -%}
+
+<div class="pub-toolbar">
+  <div class="filter-bar" role="group" aria-label="Filter publications by type">
+    <button class="filter is-active" type="button" data-pub-filter="*">All <span class="count">{{ pubs.size }}</span></button>
+    <button class="filter" type="button" data-pub-filter="conference">Conference <span class="count">{{ n_conf }}</span></button>
+    <button class="filter" type="button" data-pub-filter="journal">Journal <span class="count">{{ n_jour }}</span></button>
+    <button class="filter" type="button" data-pub-filter="preprint">Preprint <span class="count">{{ n_pre }}</span></button>
+  </div>
+  <a class="btn btn--small" href="{{ site.data.profile.scholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar</a>
+</div>
+
+{%- assign preprints = pubs | where: "type", "preprint" -%}
+{%- if preprints.size > 0 %}
+<section class="pub-group">
+  <h2 class="pub-year">Preprints & under review</h2>
+  <ol class="pub-list">
+    {%- for pub in preprints %}{% include publication.html pub=pub summary=true %}{% endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+{%- assign published = pubs | where_exp: "x", "x.type != 'preprint'" | group_by: "year" | sort: "name" | reverse -%}
+{%- for group in published %}
+<section class="pub-group">
+  <h2 class="pub-year">{{ group.name }}</h2>
+  <ol class="pub-list">
+    {%- for pub in group.items %}{% include publication.html pub=pub summary=true %}{% endfor %}
+  </ol>
+</section>
+{%- endfor %}
