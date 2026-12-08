@@ -3,8 +3,8 @@ title: "FedRoute: Selective Federated Learning via Routing over Client Experts"
 short_title: "FedRoute"
 summary: "A routing framework that lets each federated client selectively reuse pretrained experts trained by other clients, instead of forcing every client onto one averaged global model."
 period: "2025 – Present"
-role: "Lead author · University of Arkansas"
-status: "Preprint"
+role: "Lead author · IEEE BigData 2026"
+status: "Published · IEEE BigData 2026"
 order: 1
 featured: true
 icon: "fa-solid fa-route"
@@ -35,5 +35,3 @@ Selective routing gives each client a personalized model that still benefits fro
 ## My role
 
 I proposed the routing formulation, implemented the federated training and evaluation pipeline, and led the experiments and the write-up together with M. Acharya, S. Panta, B. Bhusal, and my advisor, Dr. Qinghua Li.
-
-<p class="note"><i class="fa-solid fa-lock"></i> The paper is currently a preprint, and code will be released with publication.</p>

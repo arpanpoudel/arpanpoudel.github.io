@@ -5,8 +5,8 @@ affiliation: "University of Arkansas"
 location: "Fayetteville, Arkansas"
 tagline: "I build privacy-preserving and generative AI for medical imaging: federated vision-language models, diffusion-based MRI super-resolution, and learned computational imaging."
 
-email: "arpanp@uark.edu"
-email_alt: "arpanpoudel@gmail.com"
+email: "arpanpoudel@gmail.com"
+email_alt: "arpanp@uark.edu"
 github: "arpanpoudel"
 linkedin: "arpan-poudel"
 scholar: "https://scholar.google.com/citations?user=nDZr9QcAAAAJ&hl=en&oi=sra"
@@ -32,13 +32,8 @@ research_areas:
     title: "Generative models for imaging"
     text: "Score-based diffusion priors and physics-informed networks for inverse problems: blind MRI super-resolution and mask-based lensless image reconstruction."
 
-stats:
-  - { value: "7", label: "Publications" }
-  - { value: "4.0", label: "Graduate GPA" }
-  - { value: "$2.5K", label: "Innovation Sprint prize" }
-  - { value: "300+", label: "Students supported as TA" }
-
 highlights:
+  - { year: "2026", text: "<strong>FedRoute</strong> published at <em>IEEE BigData 2026</em>." }
   - { year: "2025", text: "<strong>SRMRI</strong> published at <em>MIDL 2025</em>, with the open dataset released on Hugging Face." }
   - { year: "2025", text: "Co-authored paper on microalgae responses to silver ions published in <em>The European Physical Journal E</em>." }
   - { year: "2025", text: "Started work on federated vision-language models for chest X-ray report generation." }

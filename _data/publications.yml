@@ -3,9 +3,10 @@
 
 - title: "FedRoute: Selective Federated Learning via Routing over Client Experts"
   authors: "A. Poudel, M. Acharya, S. Panta, B. Bhusal, Q. Li"
-  venue: "Preprint"
-  venue_short: "Preprint"
-  type: preprint
+  venue: "IEEE International Conference on Big Data (BigData)"
+  venue_short: "IEEE BigData 2026"
+  year: 2026
+  type: conference
   selected: true
   project: /projects/fedroute/
   summary: "A routing framework that lets each federated client selectively reuse pretrained experts from other clients instead of averaging everything into a single global model."
