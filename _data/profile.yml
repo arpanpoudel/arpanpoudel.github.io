@@ -3,7 +3,7 @@
 headline: "Ph.D. Student in Computer Science"
 affiliation: "University of Arkansas"
 location: "Fayetteville, Arkansas"
-tagline: "I build privacy-preserving and generative AI for medical imaging: federated vision-language models, diffusion-based MRI super-resolution, and learned computational imaging."
+tagline: "I build trustworthy AI for healthcare and critical infrastructure: federated vision-language models, diffusion-based MRI super-resolution, and robust AI workflows for the power grid."
 
 email: "arpanpoudel@gmail.com"
 email_alt: "arpanp@uark.edu"
@@ -20,6 +20,8 @@ interests:
   - Medical Imaging
   - Inverse Problems
   - Privacy-Preserving ML
+  - Reinforcement Learning
+  - AI for Power Systems
 
 research_areas:
   - icon: "fa-solid fa-network-wired"
@@ -31,8 +33,12 @@ research_areas:
   - icon: "fa-solid fa-wand-magic-sparkles"
     title: "Generative models for imaging"
     text: "Score-based diffusion priors and physics-informed networks for inverse problems: blind MRI super-resolution and mask-based lensless image reconstruction."
+  - icon: "fa-solid fa-bolt"
+    title: "Robust AI for critical infrastructure"
+    text: "End-to-end deep learning workflows for power grid fault diagnosis, and reinforcement learning agents that find and defend against adversarial weaknesses (DOE Genesis Mission)."
 
 highlights:
+  - { year: "2026", text: "Joined a <strong>U.S. Department of Energy Genesis Mission</strong> project on robust AI for power grids." }
   - { year: "2026", text: "<strong>FedRoute</strong> published at <em>IEEE BigData 2026</em>." }
   - { year: "2025", text: "<strong>SRMRI</strong> published at <em>MIDL 2025</em>, with the open dataset released on Hugging Face." }
   - { year: "2025", text: "Co-authored paper on microalgae responses to silver ions published in <em>The European Physical Journal E</em>." }
@@ -47,10 +53,11 @@ experience:
     place: "Fayetteville, AR"
     period: "Jan 2022 – Present"
     points:
-      - "Developed an efficient routing framework for selectively reusing pretrained experts in federated learning."
-      - "Designed a federated algorithm that combines adapters trained across distributed clients, enabling a privacy-preserving vision-language model for radiology report generation and zero-shot classification on decentralized chest X-ray data."
-      - "Developed deep learning models for MRI super-resolution to support the study of brain microstructure in Alzheimer's disease."
-      - "Led a lensless imaging project, solving inverse problems with a physics-informed, attention-based neural network."
+      - "Contributing to a U.S. Department of Energy (DOE) Genesis Mission project: built large-scale simulation datasets, end-to-end AI workflows, and deep learning models for power grid fault detection, classification, and localization."
+      - "Designed reinforcement learning-based autonomous agents for adversarial vulnerability discovery and coordinated defense across interconnected AI models."
+      - "Developed FedRoute, a selective federated learning framework that routes inputs across personalized client experts to improve generalization under heterogeneous data (IEEE BigData 2026)."
+      - "Designed adapter-based federated learning algorithms for privacy-preserving vision-language model fine-tuning across decentralized chest X-ray datasets."
+      - "Developed diffusion-based generative models for MRI super-resolution and physics-informed deep learning models for inverse problems in computational imaging."
       - "Assisted in teaching Algorithms, Databases, Operating Systems, and Software Engineering."
   - role: "IT Engineer"
     org: "Government of Nepal"
@@ -75,7 +82,7 @@ education:
 
 skills:
   - { group: "Languages", items: ["Python", "C++", "Java", "MATLAB", "SQL"] }
-  - { group: "ML & AI", items: ["PyTorch", "TensorFlow", "Hugging Face Transformers", "PEFT / LoRA", "Flower", "scikit-learn", "OpenCV"] }
+  - { group: "ML & AI", items: ["PyTorch", "TensorFlow", "Hugging Face Transformers", "PEFT / LoRA", "Reinforcement learning", "Flower", "scikit-learn", "OpenCV"] }
   - { group: "Generative & Agentic AI", items: ["Open-source LLMs", "VLMs", "Diffusion models", "Amazon Bedrock", "Multi-agent workflows"] }
   - { group: "Systems & MLOps", items: ["Distributed training (DDP)", "HPC", "CUDA", "Docker", "Terraform", "GitHub Actions"] }
   - { group: "Cloud & Data", items: ["AWS", "Azure", "GCP", "MongoDB", "PySpark", "Weights & Biases"] }

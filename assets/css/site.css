@@ -655,3 +655,4 @@ body { overflow-x: clip; }
 .all-repos { margin-top: 40px; text-align: center; }
 .all-repos .btn { display: inline-flex; }
 .teach-list + .muted { margin-top: 16px; }
+.grid-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }

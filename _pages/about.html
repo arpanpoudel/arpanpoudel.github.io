@@ -40,7 +40,7 @@ redirect_from:
       <h2 class="section-title">Reliable, privacy-preserving AI for healthcare</h2>
       <div class="prose">
         <p>I am a Ph.D. student in Computer Science at the <strong>University of Arkansas</strong>, advised by <a href="https://haic.uark.edu/">Dr. Qinghua Li</a>. My research sits where <strong>federated learning</strong>, <strong>multimodal foundation models</strong>, and <strong>medical imaging</strong> meet. The goal is AI that hospitals can actually deploy: models that learn from distributed clinical data without moving it, and that produce outputs clinicians can trust.</p>
-        <p>Recently I have been fine-tuning vision-language models for chest X-ray report generation across decentralized clients, and designing routing methods that let federated clients reuse each other's experts selectively. Earlier, I built diffusion-based MRI super-resolution (<a href="{{ '/projects/srmri/' | relative_url }}">SRMRI</a>, MIDL 2025) and attention-based lensless image reconstruction (<a href="{{ '/projects/deeplir/' | relative_url }}">DeepLIR</a>, WACV-W 2024).</p>
+        <p>I currently contribute to a <strong>U.S. Department of Energy (DOE) Genesis Mission</strong> project, building AI workflows for <a href="{{ '/projects/doe-power-grid-ai/' | relative_url }}">power grid fault diagnosis</a> and reinforcement learning agents that harden them against adversarial attacks. I have also been fine-tuning vision-language models for chest X-ray report generation across decentralized clients, and designing routing methods that let federated clients reuse each other's experts selectively. Earlier, I built diffusion-based MRI super-resolution (<a href="{{ '/projects/srmri/' | relative_url }}">SRMRI</a>, MIDL 2025) and attention-based lensless image reconstruction (<a href="{{ '/projects/deeplir/' | relative_url }}">DeepLIR</a>, WACV-W 2024).</p>
         <p>Before graduate school, I was an IT engineer with the Government of Nepal, where I led the development of a centralized e-governance service platform. Outside research I enjoy cricket, fishing, camping, cooking, and the occasional video game.</p>
       </div>
       <ul class="tags tags--lg" aria-label="Research interests">
@@ -64,7 +64,7 @@ redirect_from:
       <p class="kicker">Research</p>
       <h2 class="section-title">What I work on</h2>
     </div>
-    <div class="grid-3">
+    <div class="grid-areas">
       {%- for r in p.research_areas %}
       <article class="card area reveal">
         <span class="area-icon"><i class="{{ r.icon }}" aria-hidden="true"></i></span>
