@@ -3,7 +3,6 @@ title: "Autonomous Adversarial Robustness for Power Grid AI"
 short_title: "Power Grid AI · DOE Genesis Mission"
 summary: "AI-enabled power grid fault diagnosis, with reinforcement learning agents that find and defend against adversarial weaknesses in the grid's AI models."
 period: "2026 – Present"
-role: "Researcher · U.S. Department of Energy Genesis Mission, Phase I"
 status: "Ongoing · DOE"
 order: 0
 featured: true
